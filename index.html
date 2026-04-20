@@ -1021,7 +1021,7 @@
             }
 
             setupWindowEvents(id, windowEl) {
-                const window = this.windows.get(id);
+                const win = this.windows.get(id);
                 const header = windowEl.querySelector('.window-header');
                 const controls = windowEl.querySelector('.window-controls');
 
@@ -1034,7 +1034,7 @@
 
                 header.addEventListener('mousedown', (e) => {
                     if (e.target.closest('.window-controls')) return;
-                    if (window.maximized) return;
+                    if (win.maximized) return;
                     
                     isDragging = true;
                     dragOffset = {
@@ -1042,7 +1042,7 @@
                         y: e.clientY - windowEl.offsetTop
                     };
                     windowEl.style.zIndex = ++this.zIndex;
-                    window.zIndex = this.zIndex;
+                    win.zIndex = this.zIndex;
                 });
 
                 document.addEventListener('mousemove', (e) => {
@@ -1051,11 +1051,11 @@
                     const newX = e.clientX - dragOffset.x;
                     const newY = e.clientY - dragOffset.y;
                     
-                    window.x = Math.max(0, Math.min(newX, window.innerWidth - 100));
-                    window.y = Math.max(0, Math.min(newY, window.innerHeight - 100));
+                    win.x = Math.max(0, Math.min(newX, window.innerWidth - 100));
+                    win.y = Math.max(0, Math.min(newY, window.innerHeight - 100));
                     
-                    windowEl.style.left = window.x + 'px';
-                    windowEl.style.top = window.y + 'px';
+                    windowEl.style.left = win.x + 'px';
+                    windowEl.style.top = win.y + 'px';
                 });
 
                 document.addEventListener('mouseup', () => {
@@ -1127,19 +1127,19 @@
 
                 windowEl.addEventListener('mousedown', (e) => {
                     if (e.target.closest('.window-header')) return;
-                    if (!resizeDirection || window.maximized) return;
+                    if (!resizeDirection || win.maximized) return;
                     
                     isResizing = true;
                     resizeStart = { x: e.clientX, y: e.clientY };
                     resizeWindow = {
-                        x: window.x,
-                        y: window.y,
-                        width: window.width,
-                        height: window.height
+                        x: win.x,
+                        y: win.y,
+                        width: win.width,
+                        height: win.height
                     };
                     
                     windowEl.style.zIndex = ++this.zIndex;
-                    window.zIndex = this.zIndex;
+                    win.zIndex = this.zIndex;
                 });
 
                 document.addEventListener('mousemove', (e) => {
@@ -1151,28 +1151,28 @@
                     const minHeight = 200;
                     
                     if (resizeDirection.includes('e')) {
-                        window.width = Math.max(minWidth, resizeWindow.width + dx);
+                        win.width = Math.max(minWidth, resizeWindow.width + dx);
                     }
                     if (resizeDirection.includes('w')) {
                         const newWidth = Math.max(minWidth, resizeWindow.width - dx);
                         const widthDiff = resizeWindow.width - newWidth;
-                        window.x = resizeWindow.x + widthDiff;
-                        window.width = newWidth;
+                        win.x = resizeWindow.x + widthDiff;
+                        win.width = newWidth;
                     }
                     if (resizeDirection.includes('s')) {
-                        window.height = Math.max(minHeight, resizeWindow.height + dy);
+                        win.height = Math.max(minHeight, resizeWindow.height + dy);
                     }
                     if (resizeDirection.includes('n')) {
                         const newHeight = Math.max(minHeight, resizeWindow.height - dy);
                         const heightDiff = resizeWindow.height - newHeight;
-                        window.y = resizeWindow.y + heightDiff;
-                        window.height = newHeight;
+                        win.y = resizeWindow.y + heightDiff;
+                        win.height = newHeight;
                     }
                     
-                    windowEl.style.left = window.x + 'px';
-                    windowEl.style.top = window.y + 'px';
-                    windowEl.style.width = window.width + 'px';
-                    windowEl.style.height = window.height + 'px';
+                    windowEl.style.left = win.x + 'px';
+                    windowEl.style.top = win.y + 'px';
+                    windowEl.style.width = win.width + 'px';
+                    windowEl.style.height = win.height + 'px';
                     
                     // 触发应用特定的调整大小事件
                     this.triggerResizeEvent(id);
